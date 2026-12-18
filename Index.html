@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>본경(本鏡) 황치석 | BANCHADO</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hanji: '#FAF7F2',
+            'hanji-dark': '#EFEAE0',
+            ink: '#1E2A38',
+            'ink-muted': '#5C646D',
+            borderline: '#E2DCD0',
+            indigo: '#1E2A38',
+            seal: '#A63429',
+            'antique-gold': '#B08D57',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E2A38;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle traditional hanji paper texture */
+    .hanji-texture {
+      background-image: radial-gradient(rgba(176, 141, 87, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Smooth tab panel fade-in animation */
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: panelFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Active tab underline styling */
+    .nav-tab {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background-color: #A63429;
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+    .nav-tab.active {
+      color: #1E2A38;
+      font-weight: 500;
+    }
+    .nav-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Vertical seal stamp */
+    .seal-stamp {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hide scrollbar on horizontal mobile tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="hanji-texture antialiased min-h-screen flex flex-col selection:bg-indigo selection:text-hanji">
+
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-40 w-full bg-hanji/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo / Title -->
+      <button type="button" data-tab-target="home" class="tab-trigger flex items-center gap-2.5 group text-left shrink-0 focus:outline-none">
+        <span class="font-serif text-lg sm:text-xl font-semibold tracking-[0.1em] text-ink group-hover:text-seal transition-colors">
+          본경 황치석
+        </span>
+        <span class="hidden sm:inline text-borderline font-light">|</span>
+        <span class="hidden sm:inline text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">
+          BANCHADO
+        </span>
+        <span class="seal-stamp inline-flex items-center justify-center w-5 h-5 bg-seal text-hanji text-[8px] font-serif leading-none rounded-[2px] shadow-sm select-none" title="아호: 본경(本鏡)">
+          本鏡
+        </span>
+      </button>
+
+      <!-- Desktop Tab Navigation -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-sm tracking-wider text-ink-muted" aria-label="주요 메뉴">
+        <button type="button" data-tab-target="home" class="tab-trigger nav-tab active py-2 whitespace-nowrap">홈</button>
+        <button type="button" data-tab-target="about" class="tab-trigger nav-tab py-2 whitespace-nowrap">의궤 반차도 소개</button>
+        <button type="button" data-tab-target="gallery" class="tab-trigger nav-tab py-2 whitespace-nowrap">갤러리</button>
+        <button type="button" data-tab-target="exhibition" class="tab-trigger nav-tab py-2 whitespace-nowrap">전시</button>
+        <button type="button" data-tab-target="goods" class="tab-trigger nav-tab py-2 whitespace-nowrap">아트 굿즈</button>
+        <button type="button" data-tab-target="contact" class="tab-trigger nav-tab py-2 whitespace-nowrap">문의</button>
+      </nav>
+    </div>
+
+    <!-- Mobile Horizontal Scrollable Tab Bar -->
+    <div class="md:hidden border-t border-borderline/70 bg-hanji/95">
+      <nav class="flex items-center gap-5 px-4 overflow-x-auto no-scrollbar text-xs tracking-wider text-ink-muted" aria-label="모바일 메뉴">
+        <button type="button" data-tab-target="home" class="tab-trigger nav-tab active py-3 whitespace-nowrap shrink-0">홈</button>
+        <button type="button" data-tab-target="about" class="tab-trigger nav-tab py-3 whitespace-nowrap shrink-0">의궤 반차도 소개</button>
+        <button type="button" data-tab-target="gallery" class="tab-trigger nav-tab py-3 whitespace-nowrap shrink-0">갤러리</button>
+        <button type="button" data-tab-target="exhibition" class="tab-trigger nav-tab py-3 whitespace-nowrap shrink-0">전시</button>
+        <button type="button" data-tab-target="goods" class="tab-trigger nav-tab py-3 whitespace-nowrap shrink-0">아트 굿즈</button>
+        <button type="button" data-tab-target="contact" class="tab-trigger nav-tab py-3 whitespace-nowrap shrink-0">문의</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main SPA Content Container -->
+  <main class="flex-1 w-full">
+
+    <!-- 1. TAB: 홈 (Home) -->
+    <section id="tab-home" class="tab-panel active py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
+        <!-- Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-3 text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">
+              <span class="w-8 h-[1px] bg-antique-gold"></span>
+              Korean Royal Court Folk Arts
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-medium leading-[1.25] text-ink tracking-tight">
+              본경(本鏡) 황치석
+            </h1>
+            <p class="font-serif text-lg sm:text-xl text-seal font-medium leading-relaxed">
+              옛 기록의 원형을 비추어,<br class="hidden sm:inline" />
+              조선 왕실의 의궤 반차도를 오늘의 공간에 되살립니다.
+            </p>
+            <p class="text-sm sm:text-base text-ink-muted leading-loose font-light max-w-xl">
+              유네스코 세계기록유산인 의궤 반차도의 정밀한 재현부터 현대적 감각의 궁중 민화 창작까지.
+              전통 닥지와 석채의 깊이 있는 색채를 한눈에 살펴보실 수 있는 디지털 도록입니다.
+            </p>
+
+            <!-- Quick-Jump Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" data-tab-target="gallery" class="tab-trigger px-6 py-3 bg-indigo text-hanji text-sm tracking-wider rounded-sm hover:bg-seal transition-colors shadow-sm">
+                작품 갤러리 보기
+              </button>
+              <button type="button" data-tab-target="about" class="tab-trigger px-6 py-3 border border-borderline bg-white/80 text-ink text-sm tracking-wider rounded-sm hover:border-antique-gold hover:text-indigo transition-colors">
+                의궤 반차도 소개
+              </button>
+              <button type="button" data-tab-target="contact" class="tab-trigger px-6 py-3 border border-indigo/30 text-indigo text-sm tracking-wider rounded-sm hover:border-indigo transition-colors">
+                전시 · 작품 문의
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Featured Artwork Frame -->
+          <div class="lg:col-span-6">
+            <div class="p-3 sm:p-4 bg-white border border-borderline shadow-[0_18px_45px_rgba(30,42,56,0.06)] rounded-sm">
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#1E2A38] via-[#2A3B4F] to-[#141D26] flex flex-col items-center justify-center p-6 text-center rounded-[2px]">
+                <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="620" cy="120" r="68" fill="#A63429" opacity="0.8" />
+                  <circle cx="180" cy="135" r="52" fill="#FAF7F2" opacity="0.5" />
+                  <path d="M0 365 Q120 315 240 365 T480 365 T720 365 T800 345 L800 500 L0 500 Z" fill="#B08D57" opacity="0.4" />
+                  <path d="M0 405 Q100 365 200 405 T400 405 T600 405 T800 390 L800 500 L0 500 Z" fill="#FAF7F2" opacity="0.22" />
+                  <rect x="28" y="28" width="744" height="444" stroke="#B08D57" stroke-width="1" opacity="0.55" />
+                </svg>
+                <div class="relative z-10 space-y-2.5">
+                  <span class="inline-block px-3 py-1 border border-antique-gold/70 text-antique-gold text-[10px] tracking-[0.2em] uppercase">
+                    UNESCO Memory of the World
+                  </span>
+                  <p class="font-serif text-lg sm:text-2xl text-hanji tracking-wide">
+                    [정조]국장도감의궤 반차도
+                  </p>
+                  <p class="text-xs text-hanji/70 font-light">
+                    40 × 1,204cm · 서소문역사박물관 소장
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 px-1 text-xs text-ink-muted">
+                <span class="font-serif tracking-wider">대표 소장작 미리보기</span>
+                <button type="button" data-tab-target="gallery" class="tab-trigger text-indigo hover:text-seal transition-colors">
+                  전체 12점 감상 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Highlight Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+          <div class="bg-white border border-borderline p-6 rounded-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs tracking-[0.16em] text-antique-gold uppercase font-medium">Archive Works</p>
+              <p class="font-serif text-2xl sm:text-3xl font-medium text-ink mt-1">12점</p>
+              <p class="text-xs text-ink-muted mt-1 font-light">의궤 반차도 · 궁중기록화 · 창작 민화</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-hanji-dark flex items-center justify-center text-seal font-serif text-sm">畫</span>
+          </div>
+          <div class="bg-white border border-borderline p-6 rounded-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs tracking-[0.16em] text-antique-gold uppercase font-medium">Collections</p>
+              <p class="font-serif text-2xl sm:text-3xl font-medium text-ink mt-1">3개 기관</p>
+              <p class="text-xs text-ink-muted mt-1 font-light">국사편찬위원회 · 서소문역사 · 허준박물관</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-hanji-dark flex items-center justify-center text-indigo font-serif text-sm">藏</span>
+          </div>
+          <div class="bg-white border border-borderline p-6 rounded-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs tracking-[0.16em] text-antique-gold uppercase font-medium">Latest Exhibition</p>
+              <p class="font-serif text-2xl sm:text-3xl font-medium text-ink mt-1">2026</p>
+              <p class="text-xs text-ink-muted mt-1 font-light">서울신라호텔 아트페어 참가</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-hanji-dark flex items-center justify-center text-antique-gold font-serif text-sm">展</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TAB: 의궤 반차도 소개 (About Banchado & Artist) -->
+    <section id="tab-about" class="tab-panel py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Artist Portrait Frame -->
+          <div class="lg:col-span-4">
+            <div class="p-3 bg-white border border-borderline shadow-sm rounded-sm">
+              <div class="aspect-[4/5] w-full bg-hanji-dark border border-borderline/80 flex flex-col items-center justify-center p-6 text-center rounded-[2px] relative">
+                <div class="w-16 h-16 rounded-full border border-antique-gold/60 flex items-center justify-center mb-4">
+                  <svg class="w-7 h-7 text-antique-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <p class="font-serif text-base text-ink mb-1">본경(本鏡) 황치석 작가</p>
+                <p class="text-xs text-ink-muted font-light">작업실 / 전시장 프로필 사진 영역</p>
+                <span class="absolute bottom-4 right-4 seal-stamp px-1.5 py-2 bg-seal text-hanji text-[10px] font-serif rounded-[2px]">
+                  본경
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Column -->
+          <div class="lg:col-span-8 space-y-7">
+            <div class="space-y-2 border-b border-borderline pb-5">
+              <p class="text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">Uigwe Banchado & Artist</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">의궤 반차도 소개</h2>
+            </div>
+
+            <!-- UNESCO Explanation -->
+            <div class="p-6 bg-white border-l-4 border-indigo rounded-r-sm shadow-sm space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-indigo/10 text-indigo text-[10px] tracking-widest font-medium rounded-[2px]">UNESCO</span>
+                <h3 class="font-serif text-lg font-medium text-ink">의궤 반차도(儀軌 班次圖)란?</h3>
+              </div>
+              <p class="text-sm text-ink-muted leading-loose font-light">
+                <strong class="font-medium text-ink">유네스코 세계기록유산(UNESCO Memory of the World)</strong>으로 등재된 조선 왕실의 공식 기록물 ‘의궤’ 가운데,
+                국혼·국장·행차 등 왕실의 주요 의례에서 문무백관과 의장대가 배치된 행렬의 질서를 정밀하게 그려낸 그림입니다.
+                조선의 복식, 의장기, 가마, 악기까지 고스란히 담겨 있어 역사적·예술적 가치가 매우 높습니다.
+              </p>
+            </div>
+
+            <!-- Artist Philosophy -->
+            <div class="space-y-4">
+              <blockquote class="font-serif text-lg sm:text-xl text-ink leading-relaxed border-l-2 border-seal pl-5 py-1">
+                “본경(本鏡)의 마음으로 옛 기록의 원형을 비추고,<br class="hidden sm:inline" />
+                전통 닥지와 석채의 깊이 위에 오늘의 미감을 담아냅니다.”
+              </blockquote>
+              <p class="text-sm sm:text-base text-ink-muted leading-loose font-light">
+                <strong class="font-medium text-ink">본경(本鏡) 황치석</strong> 작가는 수십 미터에 이르는
+                《[철종]가례도감의궤》, 《[정조]국장도감의궤》, 《원행정리의궤도》 등 조선 후기 왕실 의궤 반차도를
+                전통 재료인 닥지·순지와 석채, 봉채로 정교하게 재현해 왔습니다. 더불어 《내의원 약장도》, 《수조도》,
+                《요지연도》 등 대작과 창작 민화를 통해 한국 궁중 회화의 정통성과 현대적 가치를 널리 알리고 있습니다.
+              </p>
+            </div>
+
+            <!-- Major Collections -->
+            <div class="pt-2">
+              <p class="text-xs tracking-[0.18em] text-antique-gold font-medium uppercase mb-3">Major Institutional Collections · 주요 작품 소장처</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-5 bg-white border border-borderline rounded-sm">
+                  <span class="inline-block w-1.5 h-1.5 bg-seal rotate-45 mb-2.5"></span>
+                  <p class="font-serif text-base font-medium text-ink">국사편찬위원회</p>
+                  <p class="text-xs text-ink-muted mt-1 font-light">궁중기록화 아카이브 소장</p>
+                </div>
+                <div class="p-5 bg-white border border-borderline rounded-sm">
+                  <span class="inline-block w-1.5 h-1.5 bg-seal rotate-45 mb-2.5"></span>
+                  <p class="font-serif text-base font-medium text-ink">서소문역사박물관</p>
+                  <p class="text-xs text-ink-muted mt-1 font-light">[정조]국장도감의궤 반차도</p>
+                </div>
+                <div class="p-5 bg-white border border-borderline rounded-sm">
+                  <span class="inline-block w-1.5 h-1.5 bg-seal rotate-45 mb-2.5"></span>
+                  <p class="font-serif text-base font-medium text-ink">허준박물관</p>
+                  <p class="text-xs text-ink-muted mt-1 font-light">내의원 약장도 소장</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TAB: 갤러리 (Works Gallery) -->
+    <section id="tab-gallery" class="tab-panel py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Header & Category Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-borderline pb-6">
+          <div class="space-y-2">
+            <p class="text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">Gallery Archive</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">갤러리</h2>
+            <p class="text-sm text-ink-muted font-light">작품을 클릭하시면 상세 규격, 재료, 소장처 및 해설을 크게 보실 수 있습니다.</p>
+          </div>
+
+          <div id="filter-tabs" class="inline-flex flex-wrap gap-1.5 bg-hanji-dark/90 p-1.5 rounded-sm border border-borderline">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all bg-indigo text-hanji">
+              전체
+            </button>
+            <button type="button" data-filter="banchado" class="filter-btn px-4 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all text-ink-muted hover:text-ink">
+              궁중기록화 · 의궤
+            </button>
+            <button type="button" data-filter="folk" class="filter-btn px-4 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all text-ink-muted hover:text-ink">
+              창작화 · 민화
+            </button>
+          </div>
+        </div>
+
+        <!-- Artwork Grid (12 works injected by JS) -->
+        <div id="works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- 4. TAB: 전시 (Exhibitions) -->
+    <section id="tab-exhibition" class="tab-panel py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="text-center space-y-2 mb-12 border-b border-borderline pb-6">
+          <p class="text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">Exhibitions & Art Fairs</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">전시 연혁</h2>
+          <p class="text-sm text-ink-muted font-light">국내외 미술관 초대전 및 주요 아트페어 활동 기록입니다.</p>
+        </div>
+
+        <div class="relative border-l-2 border-borderline pl-7 sm:pl-10 space-y-8 ml-2 sm:ml-4">
+          <!-- 2026 -->
+          <div class="relative bg-white border border-borderline p-6 rounded-sm shadow-sm">
+            <span class="absolute -left-[37px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-seal border-2 border-hanji shadow-sm"></span>
+            <div class="flex flex-wrap items-center gap-3 mb-1.5">
+              <span class="font-serif text-xl font-semibold text-seal">2026</span>
+              <span class="px-2 py-0.5 text-[10px] tracking-widest bg-seal/10 text-seal rounded-sm font-medium">LATEST</span>
+            </div>
+            <h3 class="font-serif text-lg text-ink font-medium">서울신라호텔 아트페어 (Seoul Shilla Hotel Art Fair)</h3>
+            <p class="text-xs sm:text-sm text-ink-muted font-light mt-1">서울신라호텔 · 주요 의궤 반차도 및 궁중 민화 출품</p>
+          </div>
+
+          <!-- 2025 -->
+          <div class="relative bg-white border border-borderline p-6 rounded-sm">
+            <span class="absolute -left-[36px] sm:-left-[48px] top-7 w-3.5 h-3.5 rounded-full bg-indigo border-2 border-hanji"></span>
+            <p class="font-serif text-xl font-semibold text-indigo mb-1">2025</p>
+            <h3 class="font-serif text-lg text-ink font-medium">세종뮤지엄갤러리 기획초대전</h3>
+            <p class="text-xs sm:text-sm text-ink-muted font-light mt-1">서울 세종대학교 세종뮤지엄갤러리</p>
+          </div>
+
+          <!-- 2019 -->
+          <div class="relative bg-white border border-borderline p-6 rounded-sm">
+            <span class="absolute -left-[36px] sm:-left-[48px] top-7 w-3.5 h-3.5 rounded-full bg-antique-gold border-2 border-hanji"></span>
+            <p class="font-serif text-xl font-semibold text-indigo mb-1">2019</p>
+            <h3 class="font-serif text-lg text-ink font-medium">겸재정선미술관 개관 10주년 특별전</h3>
+            <p class="text-xs sm:text-sm text-ink-muted font-light mt-1">《조선후기 궁중기록화, 의궤儀軌를 펼치다》</p>
+          </div>
+
+          <!-- 2017 NY -->
+          <div class="relative bg-white border border-borderline p-6 rounded-sm">
+            <span class="absolute -left-[36px] sm:-left-[48px] top-7 w-3.5 h-3.5 rounded-full bg-antique-gold border-2 border-hanji"></span>
+            <p class="font-serif text-xl font-semibold text-indigo mb-1">2017</p>
+            <h3 class="font-serif text-lg text-ink font-medium">뉴욕한국문화원 갤러리 코리아 사랑방 특별전</h3>
+            <p class="text-xs sm:text-sm text-ink-muted font-light mt-1">《Majestic Ceremony: Royal Court Paintings of the Joseon Dynasty》</p>
+          </div>
+
+          <!-- 2017 Heojun -->
+          <div class="relative bg-white border border-borderline p-6 rounded-sm">
+            <span class="absolute -left-[36px] sm:-left-[48px] top-7 w-3.5 h-3.5 rounded-full bg-antique-gold border-2 border-hanji"></span>
+            <p class="font-serif text-xl font-semibold text-indigo mb-1">2017</p>
+            <h3 class="font-serif text-lg text-ink font-medium">허준박물관 기획특별전</h3>
+            <p class="text-xs sm:text-sm text-ink-muted font-light mt-1">개관 12주년 특별전 · 《내의원 약장도》 출품 및 소장</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TAB: 아트 굿즈 (Art Goods) -->
+    <section id="tab-goods" class="tab-panel py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center space-y-2 mb-12 border-b border-borderline pb-6">
+          <p class="text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">Art Goods Edition</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">아트 굿즈</h2>
+          <p class="text-sm text-ink-muted font-light">의궤 반차도와 궁중 민화의 아름다움을 일상에서 가까이 만나는 큐레이션 에디션입니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Silk Scarf -->
+          <div class="bg-white border border-borderline rounded-sm p-6 flex flex-col justify-between hover:border-antique-gold transition-colors">
+            <div class="space-y-4">
+              <div class="aspect-square w-full bg-hanji-dark rounded-[2px] flex items-center justify-center border border-borderline/60">
+                <svg class="w-10 h-10 text-antique-gold/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-medium text-ink">실크 스카프</h3>
+                <p class="text-xs text-ink-muted font-light mt-1.5 leading-relaxed">
+                  의궤 반차도의 화려한 의장기와 전통 오방색 패턴을 담아낸 프리미엄 실크 스카프
+                </p>
+              </div>
+            </div>
+            <button type="button" data-tab-target="contact" class="tab-trigger mt-5 w-full flex items-center justify-between text-xs text-indigo hover:text-seal transition-colors pt-3 border-t border-borderline/60">
+              <span>구매 · 협업 문의</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- Art Prints / Posters -->
+          <div class="bg-white border border-borderline rounded-sm p-6 flex flex-col justify-between hover:border-antique-gold transition-colors">
+            <div class="space-y-4">
+              <div class="aspect-square w-full bg-hanji-dark rounded-[2px] flex items-center justify-center border border-borderline/60">
+                <svg class="w-10 h-10 text-antique-gold/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-medium text-ink">아트 프린트 · 포스터</h3>
+                <p class="text-xs text-ink-muted font-light mt-1.5 leading-relaxed">
+                  고해상도 아카이빙 기법으로 원화의 질감을 살린 인테리어용 에디션 포스터
+                </p>
+              </div>
+            </div>
+            <button type="button" data-tab-target="contact" class="tab-trigger mt-5 w-full flex items-center justify-between text-xs text-indigo hover:text-seal transition-colors pt-3 border-t border-borderline/60">
+              <span>구매 · 협업 문의</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- Calendars -->
+          <div class="bg-white border border-borderline rounded-sm p-6 flex flex-col justify-between hover:border-antique-gold transition-colors">
+            <div class="space-y-4">
+              <div class="aspect-square w-full bg-hanji-dark rounded-[2px] flex items-center justify-center border border-borderline/60">
+                <svg class="w-10 h-10 text-antique-gold/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-medium text-ink">아트 캘린더</h3>
+                <p class="text-xs text-ink-muted font-light mt-1.5 leading-relaxed">
+                  계절별 대표 궁중기록화와 작품 해설을 한 해 동안 감상할 수 있는 한정판 캘린더
+                </p>
+              </div>
+            </div>
+            <button type="button" data-tab-target="contact" class="tab-trigger mt-5 w-full flex items-center justify-between text-xs text-indigo hover:text-seal transition-colors pt-3 border-t border-borderline/60">
+              <span>구매 · 협업 문의</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- Stationery -->
+          <div class="bg-white border border-borderline rounded-sm p-6 flex flex-col justify-between hover:border-antique-gold transition-colors">
+            <div class="space-y-4">
+              <div class="aspect-square w-full bg-hanji-dark rounded-[2px] flex items-center justify-center border border-borderline/60">
+                <svg class="w-10 h-10 text-antique-gold/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-medium text-ink">문구 · 스테이셔너리</h3>
+                <p class="text-xs text-ink-muted font-light mt-1.5 leading-relaxed">
+                  엽서 세트, 책갈피, 노트, 기프트 패키지 등 기관·기업 협업용 전통 문구 소품
+                </p>
+              </div>
+            </div>
+            <button type="button" data-tab-target="contact" class="tab-trigger mt-5 w-full flex items-center justify-between text-xs text-indigo hover:text-seal transition-colors pt-3 border-t border-borderline/60">
+              <span>구매 · 협업 문의</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TAB: 문의 (Contact) -->
+    <section id="tab-contact" class="tab-panel py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center space-y-2 mb-12 border-b border-borderline pb-6">
+          <p class="text-xs tracking-[0.22em] text-antique-gold font-medium uppercase">Contact & Commission</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">문의</h2>
+          <p class="text-sm text-ink-muted font-light">전시 초청, 작품 구매 · 주문제작, 클래스 · 강연, 아트 굿즈 협업을 안내해 드립니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Contact Info Card -->
+          <div class="lg:col-span-5 bg-white border border-borderline p-7 sm:p-8 rounded-sm space-y-6">
+            <div class="space-y-1 border-b border-borderline pb-5">
+              <p class="text-xs tracking-[0.2em] text-antique-gold uppercase">Artist Studio</p>
+              <h3 class="font-serif text-2xl text-ink font-medium">본경 황치석</h3>
+              <p class="text-xs text-ink-muted tracking-widest uppercase">BANCHADO ARCHIVE</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div>
+                <p class="text-xs text-ink-muted mb-1">이메일</p>
+                <a href="mailto:hwangcheesuk@gmail.com" class="font-medium text-indigo hover:text-seal transition-colors">
+                  hwangcheesuk@gmail.com
+                </a>
+              </div>
+              <div>
+                <p class="text-xs text-ink-muted mb-1">전화</p>
+                <a href="tel:010-2836-8709" class="font-medium text-ink hover:text-seal transition-colors">
+                  010-2836-8709
+                </a>
+              </div>
+              <div>
+                <p class="text-xs text-ink-muted mb-1">위치</p>
+                <p class="text-ink">서울특별시 종로구</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderline text-xs text-ink-muted leading-relaxed font-light">
+              ※ 작업실 방문 및 원화 관람은 사전 예약제로 운영됩니다.
+            </div>
+          </div>
+
+          <!-- Inquiry Form -->
+          <form id="inquiry-form" class="lg:col-span-7 bg-white border border-borderline p-7 sm:p-8 rounded-sm shadow-sm space-y-5">
+            <div>
+              <label for="inquiry-type" class="block text-xs tracking-wider text-ink font-medium mb-2">문의 유형</label>
+              <select id="inquiry-type" required class="w-full px-4 py-3 bg-hanji border border-borderline rounded-sm text-sm text-ink focus:outline-none focus:border-indigo transition-colors">
+                <option value="전시 초청">전시 초청</option>
+                <option value="작품 구매 · 주문제작">작품 구매 · 주문제작</option>
+                <option value="클래스 · 강연">클래스 · 강연</option>
+                <option value="아트 굿즈 · 협업">아트 굿즈 · 협업</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="sender-name" class="block text-xs tracking-wider text-ink font-medium mb-2">이름 / 기관명</label>
+                <input id="sender-name" type="text" required placeholder="예: 홍길동 / OO갤러리" class="w-full px-4 py-3 bg-hanji border border-borderline rounded-sm text-sm text-ink focus:outline-none focus:border-indigo transition-colors" />
+              </div>
+              <div>
+                <label for="sender-contact" class="block text-xs tracking-wider text-ink font-medium mb-2">연락처</label>
+                <input id="sender-contact" type="text" required placeholder="전화번호 또는 이메일" class="w-full px-4 py-3 bg-hanji border border-borderline rounded-sm text-sm text-ink focus:outline-none focus:border-indigo transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="inquiry-message" class="block text-xs tracking-wider text-ink font-medium mb-2">문의 내용</label>
+              <textarea id="inquiry-message" rows="5" required placeholder="관심 있으신 작품명, 전시 일정, 협업 제안 등을 자유롭게 작성해 주세요." class="w-full px-4 py-3 bg-hanji border border-borderline rounded-sm text-sm text-ink focus:outline-none focus:border-indigo transition-colors resize-y"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-indigo text-hanji text-sm tracking-widest rounded-sm hover:bg-seal transition-colors shadow-sm">
+              문의 접수하기
+            </button>
+
+            <div id="form-feedback" class="hidden p-4 bg-hanji-dark border border-antique-gold/70 text-ink text-sm rounded-sm text-center">
+              문의가 정상적으로 접수되었습니다. 확인 후 빠르게 답변드리겠습니다.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Clean Footer (Always Visible) -->
+  <footer class="border-t border-borderline bg-hanji-dark/60 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-base tracking-[0.12em] text-ink">본경 황치석</span>
+        <span class="text-xs text-ink-muted">| BANCHADO</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs tracking-wider text-ink-muted">
+        <button type="button" data-tab-target="about" class="tab-trigger hover:text-ink transition-colors">의궤 반차도 소개</button>
+        <button type="button" data-tab-target="gallery" class="tab-trigger hover:text-ink transition-colors">갤러리</button>
+        <button type="button" data-tab-target="exhibition" class="tab-trigger hover:text-ink transition-colors">전시</button>
+        <button type="button" data-tab-target="goods" class="tab-trigger hover:text-ink transition-colors">아트 굿즈</button>
+        <button type="button" data-tab-target="contact" class="tab-trigger hover:text-ink transition-colors">문의</button>
+      </div>
+      <p class="text-xs text-ink-muted">© 2026 본경 황치석. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Artwork Detail Modal -->
+  <div id="artwork-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-3xl bg-hanji border border-borderline rounded-sm shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <button type="button" id="modal-close" aria-label="창 닫기" class="absolute top-4 right-4 z-10 w-9 h-9 bg-hanji/90 border border-borderline rounded-full flex items-center justify-center text-ink hover:bg-seal hover:text-hanji transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="overflow-y-auto">
+        <div id="modal-visual" class="w-full h-60 sm:h-72 flex flex-col items-center justify-center p-8 text-center relative">
+          <span id="modal-category-badge" class="inline-block px-3 py-1 bg-hanji/15 border border-hanji/40 text-hanji text-[11px] tracking-[0.2em] mb-3 rounded-[2px]"></span>
+          <p class="font-serif text-xl sm:text-2xl text-hanji tracking-wide">[고해상도 작품 이미지 영역]</p>
+          <p id="modal-visual-title" class="text-xs text-hanji/75 mt-2"></p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borderline pb-4">
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-medium text-ink"></h3>
+            <span id="modal-year" class="font-serif text-base text-antique-gold"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div><span class="text-ink-muted mr-2">규격</span><span id="modal-size" class="text-ink font-medium"></span></div>
+            <div><span class="text-ink-muted mr-2">재료</span><span id="modal-medium" class="text-ink font-medium"></span></div>
+          </div>
+
+          <div id="modal-collection-wrap" class="hidden text-sm bg-hanji-dark/70 border border-borderline px-4 py-2.5 rounded-sm">
+            <span class="text-seal font-medium mr-2">소장처</span>
+            <span id="modal-collection" class="text-ink"></span>
+          </div>
+
+          <p id="modal-description" class="text-sm sm:text-base text-ink-muted leading-relaxed font-light"></p>
+
+          <div class="pt-3 flex justify-end">
+            <button type="button" id="modal-inquiry-btn" class="px-6 py-2.5 bg-indigo text-hanji text-xs tracking-widest rounded-sm hover:bg-seal transition-colors">
+              이 작품에 대해 문의하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 12 Real Works Archive Data (www.banchado.kr)
+    const artworks = [
+      {
+        title: '요지연도',
+        year: '2015',
+        size: '135 × 328cm',
+        medium: '대형 연결작',
+        collection: '',
+        category: 'folk',
+        categoryLabel: '창작화 · 민화',
+        gradient: 'from-[#1F2E3D] via-[#34495E] to-[#2C3E50]',
+        note: '신선들의 세계인 요지(瑤池)에서 서왕모가 베푸는 잔치를 웅장한 구도와 화려한 색채로 펼쳐낸 대형 연결작입니다.'
+      },
+      {
+        title: '수조도 (수군조련도)',
+        year: '2016',
+        size: '116 × 496cm (10폭)',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#1A2A3A] via-[#264653] to-[#1D3557]',
+        note: '조선 후기 수군의 대규모 해상 훈련 장면을 10폭에 담아내어, 각 전선의 편제와 깃발 문양까지 세밀하게 고증·재현한 대표 대작입니다.'
+      },
+      {
+        title: '철종가례도감의궤',
+        year: '2012',
+        size: '44 × 2,400cm',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#4A2525] via-[#6B3333] to-[#3A1C1C]',
+        note: '조선 제25대 철종의 국혼 의례를 기록한 가례도감의궤 반차도를 2,400cm 대작으로 재현한 작품입니다.'
+      },
+      {
+        title: '왕세자입학도',
+        year: '2014',
+        size: '38 × 49cm',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#2D3A3A] via-[#40514E] to-[#263238]',
+        note: '조선 왕세자가 성균관에 입학하여 예를 올리는 뜻깊은 의례 장면을 단아하고 품격 있는 필치로 담아냈습니다.'
+      },
+      {
+        title: '화성야조도',
+        year: '2016',
+        size: '154 × 72cm',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#1B222C] via-[#2C3645] to-[#3E4C5E]',
+        note: '수원 화성에서 펼쳐진 정조 대왕의 야간 군사 훈련 장면을 짙은 밤하늘과 횃불의 대비로 극적으로 표현했습니다.'
+      },
+      {
+        title: '종묘친제반차도',
+        year: '2017',
+        size: '97 × 82cm',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#283618] via-[#3A4D27] to-[#1D2812]',
+        note: '왕이 종묘에 친히 제사를 올리기 위해 나아가는 장엄한 행렬을 균형 잡힌 구도와 전통 석채로 되살려낸 반차도입니다.'
+      },
+      {
+        title: '원행정리의궤도',
+        year: '2018',
+        size: '58 × 3,000cm (자궁가마 58 × 90cm)',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#3E352F] via-[#5C4E43] to-[#2E2722]',
+        note: '정조의 화성 행차를 기록한 원행정리의궤를 총 3,000cm 스케일로 풀어낸 작품으로 혜경궁 홍씨의 자궁가마 묘사가 돋보입니다.'
+      },
+      {
+        title: '대사례도',
+        year: '2018',
+        size: '80 × 60cm',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#3A2F42] via-[#52415E] to-[#29202F]',
+        note: '왕과 신하가 함께 활을 쏘며 예를 나누던 국가 의식인 대사례 의궤 장면을 정교한 필선과 전통 색채로 재현했습니다.'
+      },
+      {
+        title: '정조국장도감의궤',
+        year: '2018',
+        size: '40 × 1,204cm',
+        medium: '닥지 · 석채',
+        collection: '서소문역사박물관 소장',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#1E2A38] via-[#284B7A] to-[#162944]',
+        note: '정조 대왕의 국장 행렬 전체를 전통 닥지와 석채로 재현한 1,204cm 대작으로 서소문역사박물관에 소장되어 있습니다.'
+      },
+      {
+        title: '숙종기사계첩 (어첩봉안도 / 기사사연도)',
+        year: '2019',
+        size: '어첩봉안도 70×100cm / 기사사연도 51×71cm',
+        medium: '순지 · 석채',
+        collection: '',
+        category: 'banchado',
+        categoryLabel: '궁중기록화 · 의궤',
+        gradient: 'from-[#2F3E46] via-[#405661] to-[#232F35]',
+        note: '숙종의 기로소 입사를 기념한 기사계첩 중 왕의 글을 봉안하는 장면과 연회 장면을 순지와 석채의 깊은 발색으로 표현했습니다.'
+      },
+      {
+        title: '연희당 진찬도',
+        year: '2017',
+        size: '60 × 37.5cm',
+        medium: '닥지 · 석채',
+        collection: '',
+        category: 'folk',
+        categoryLabel: '창작화 · 민화',
+        gradient: 'from-[#5A2D38] via-[#7A3F4B] to-[#3E1E26]',
+        note: '왕실의 경사스러운 잔치인 진찬의 풍경과 화려한 의장을 단정한 화면 안에 밀도 있게 담아낸 작품입니다.'
+      },
+      {
+        title: '내의원 약장도',
+        year: '2017',
+        size: '76 × 123cm',
+        medium: '닥지 · 봉채 · 석채',
+        collection: '허준박물관 소장',
+        category: 'folk',
+        categoryLabel: '창작화 · 민화',
+        gradient: 'from-[#3B2F2F] via-[#5C453E] to-[#2B2121]',
+        note: '조선 왕실의 의료기관인 내의원의 약장과 약재들을 현대적 감각으로 재구성한 창작 민화로 허준박물관에 소장되어 있습니다.'
+      }
+    ];
+
+    // 2. SPA Tab Switching Logic
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const navTabs = document.querySelectorAll('.nav-tab');
+
+    function switchTab(targetId) {
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === `tab-${targetId}`);
+      });
+      navTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tabTarget === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tabTarget;
+        if (target) switchTab(target);
+      });
+    });
+
+    // 3. Render Artwork Cards & Filter Logic
+    const worksGrid = document.getElementById('works-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderArtworks(filter = 'all') {
+      const filtered = filter === 'all' ? artworks : artworks.filter(item => item.category === filter);
+      worksGrid.innerHTML = '';
+
+      filtered.forEach(art => {
+        const card = document.createElement('article');
+        card.className = 'group bg-white border border-borderline rounded-sm overflow-hidden cursor-pointer hover:border-antique-gold hover:shadow-[0_12px_30px_rgba(30,42,56,0.08)] transition-all duration-300 flex flex-col';
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full bg-gradient-to-br ${art.gradient} flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+            <div class="absolute inset-3 border border-hanji/20 pointer-events-none"></div>
+            <span class="text-[10px] tracking-[0.2em] text-hanji/75 uppercase mb-2">${art.categoryLabel}</span>
+            <p class="font-serif text-base sm:text-lg text-hanji tracking-wide group-hover:scale-105 transition-transform duration-500">${art.title}</p>
+            <p class="text-[11px] text-hanji/60 mt-1.5 font-light">[작품 이미지 영역]</p>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-serif text-base font-medium text-ink group-hover:text-seal transition-colors leading-snug">${art.title}</h3>
+                <span class="text-xs font-serif text-antique-gold shrink-0">${art.year}</span>
+              </div>
+              <p class="text-xs text-ink-muted mt-1.5">${art.size}</p>
+              <p class="text-xs text-ink-muted/85 font-light mt-0.5">${art.medium}${art.collection ? ' · ' + art.collection : ''}</p>
+            </div>
+            <div class="pt-2 border-t border-borderline/60 flex items-center justify-between text-xs text-indigo">
+              <span>상세 해설 보기</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(art));
+        worksGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-indigo', 'text-hanji');
+          b.classList.add('text-ink-muted');
+        });
+        btn.classList.add('bg-indigo', 'text-hanji');
+        btn.classList.remove('text-ink-muted');
+        renderArtworks(btn.dataset.filter);
+      });
+    });
+
+    // 4. Artwork Detail Modal Logic
+    const modal = document.getElementById('artwork-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalVisual = document.getElementById('modal-visual');
+    const modalCategoryBadge = document.getElementById('modal-category-badge');
+    const modalVisualTitle = document.getElementById('modal-visual-title');
+    const modalTitle = document.getElementById('modal-title');
+    const modalYear = document.getElementById('modal-year');
+    const modalSize = document.getElementById('modal-size');
+    const modalMedium = document.getElementById('modal-medium');
+    const modalCollectionWrap = document.getElementById('modal-collection-wrap');
+    const modalCollection = document.getElementById('modal-collection');
+    const modalDescription = document.getElementById('modal-description');
+    const modalInquiryBtn = document.getElementById('modal-inquiry-btn');
+
+    function openModal(art) {
+      modalVisual.className = `w-full h-60 sm:h-72 flex flex-col items-center justify-center p-8 text-center relative bg-gradient-to-br ${art.gradient}`;
+      modalCategoryBadge.textContent = art.categoryLabel;
+      modalVisualTitle.textContent = `${art.title} (${art.year})`;
+      modalTitle.textContent = art.title;
+      modalYear.textContent = art.year;
+      modalSize.textContent = art.size;
+      modalMedium.textContent = art.medium;
+      if (art.collection) {
+        modalCollection.textContent = art.collection;
+        modalCollectionWrap.classList.remove('hidden');
+      } else {
+        modalCollectionWrap.classList.add('hidden');
+      }
+      modalDescription.textContent = art.note;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalInquiryBtn.addEventListener('click', () => {
+      closeModal();
+      switchTab('contact');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // 5. Contact Form Feedback
+    const inquiryForm = document.getElementById('inquiry-form');
+    const formFeedback = document.getElementById('form-feedback');
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      inquiryForm.reset();
+      setTimeout(() => formFeedback.classList.add('hidden'), 6000);
+    });
+
+    // Initialize Gallery
+    renderArtworks('all');
+  </script>
+</body>
+</html>
