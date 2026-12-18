@@ -196,10 +196,10 @@
             <div class="bg-white border border-borderline p-3 rounded-sm shadow-[0_14px_35px_rgba(30,41,59,0.06)] flex flex-col">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-hanji-dark border border-borderline/60 rounded-[2px]">
                 <img
-                  src="images/sukjong_gisa_eocheop.jpg"
+                  src="image/sukjong_gisa_eocheop.jpg"
                   alt="[숙종] 기사계첩 중 어첩봉안도"
                   class="w-full h-full object-cover"
-                  onerror="handleImgError(this, '[숙종] 기사계첩 중 어첩봉안도', 'images/sukjong_gisa_eocheop.jpg')"
+                  onerror="handleImgError(this, '[숙종] 기사계첩 중 어첩봉안도', 'image/sukjong_gisa_eocheop.jpg')"
                 />
               </div>
               <div class="pt-3 px-1 flex items-baseline justify-between gap-2">
@@ -213,10 +213,10 @@
             <div class="bg-white border border-borderline p-3 rounded-sm shadow-[0_14px_35px_rgba(30,41,59,0.06)] flex flex-col sm:translate-y-6">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-hanji-dark border border-borderline/60 rounded-[2px]">
                 <img
-                  src="images/cheoljong_garye_king.jpg"
+                  src="image/cheoljong_garye_king.jpg"
                   alt="[철종] 가례도감의궤 반차도 중 왕의 연 부분"
                   class="w-full h-full object-cover"
-                  onerror="handleImgError(this, '[철종] 가례도감의궤 중 왕의 연', 'images/cheoljong_garye_king.jpg')"
+                  onerror="handleImgError(this, '[철종] 가례도감의궤 중 왕의 연', 'image/cheoljong_garye_king.jpg')"
                 />
               </div>
               <div class="pt-3 px-1 flex items-baseline justify-between gap-2">
@@ -450,10 +450,10 @@
             <div class="space-y-4">
               <div class="aspect-square w-full bg-hanji-dark rounded-[2px] flex items-center justify-center border border-borderline/60 overflow-hidden">
                 <img
-                  src="images/cheoljong_garye_leaflet.jpg"
+                  src="image/cheoljong_garye_leaflet.jpg"
                   alt="[철종] 가례도감의궤 반차도 리플렛"
                   class="w-full h-full object-cover"
-                  onerror="handleImgError(this, '리플렛 에디션', 'images/cheoljong_garye_leaflet.jpg')"
+                  onerror="handleImgError(this, '리플렛 에디션', 'image/cheoljong_garye_leaflet.jpg')"
                 />
               </div>
               <div>
@@ -683,7 +683,7 @@
   </div>
 
   <script>
-    // Graceful hanji-tone fallback when local images/ folder is not present in preview
+    // Graceful hanji-tone fallback when local image/ folder is not present in preview
     function handleImgError(imgEl, title, filepath) {
       if (imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = 'true';
@@ -702,7 +702,7 @@
       parent.appendChild(placeholder);
     }
 
-    // 1. 10 Real Artwork Archive Data (exact filenames mapped to images/...jpg)
+    // 1. 10 Real Artwork Archive Data (exact filenames mapped to image/...jpg)
     const artworks = [
       {
         title: '[정조] 국장도감의궤 반차도 전체',
@@ -712,7 +712,7 @@
         collection: '서소문역사박물관 소장',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/jeongjo_gukjang_full.jpg',
+        image: 'image/jeongjo_gukjang_full.jpg',
         note: '정조 대왕의 국장 행렬 전체를 전통 닥지와 석채로 정밀하게 재현한 1,204cm 대작으로 서소문역사박물관에 소장되어 있습니다.'
       },
       {
@@ -723,7 +723,7 @@
         collection: '',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/jeongjo_gukjang_gyeonyeo.jpg',
+        image: 'image/jeongjo_gukjang_gyeonyeo.jpg',
         note: '정조 국장도감의궤 반차도 가운데 왕실의 견여(肩輿)와 이를 메고 호위하는 행렬의 세밀한 복식과 구도를 담아낸 부분작입니다.'
       },
       {
@@ -734,7 +734,7 @@
         collection: '',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/cheoljong_garye_queen.jpg',
+        image: 'image/cheoljong_garye_queen.jpg',
         note: '조선 제25대 철종의 국혼 의례를 담은 가례도감의궤 반차도 중 왕비의 연(輦)을 중심으로 펼쳐진 화려하고 단아한 행렬입니다.'
       },
       {
@@ -745,7 +745,7 @@
         collection: '',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/cheoljong_garye_leaflet.jpg',
+        image: 'image/cheoljong_garye_leaflet.jpg',
         note: '철종 가례도감의궤 반차도 전체 구성을 한눈에 살펴볼 수 있도록 제작한 리플렛 아카이브입니다.'
       },
       {
@@ -756,7 +756,7 @@
         collection: '',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/cheoljong_garye_king.jpg',
+        image: 'image/cheoljong_garye_king.jpg',
         note: '철종 가례도감의궤 반차도 가운데 왕의 연(輦)과 의장기, 호위 무사들의 장엄한 질서를 섬세하게 구현한 대표 장면입니다.'
       },
       {
@@ -767,7 +767,7 @@
         collection: '',
         category: 'court',
         categoryLabel: '기사계첩 · 궁중기록화',
-        image: 'images/hyomyeong_iphak_full.jpg',
+        image: 'image/hyomyeong_iphak_full.jpg',
         note: '효명세자가 성균관에 입학하여 예를 올리는 전 과정을 19폭의 연작으로 담아낸 품격 있는 궁중기록화입니다.'
       },
       {
@@ -778,7 +778,7 @@
         collection: '',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/munhyo_chaekrye_full.jpg',
+        image: 'image/munhyo_chaekrye_full.jpg',
         note: '문효세자 책봉 의례를 기록한 책례도감의궤 반차도를 4폭의 연결 화면으로 정교하게 재현한 작품입니다.'
       },
       {
@@ -789,7 +789,7 @@
         collection: '',
         category: 'court',
         categoryLabel: '기사계첩 · 궁중기록화',
-        image: 'images/sukjong_gisa_sayeon.jpg',
+        image: 'image/sukjong_gisa_sayeon.jpg',
         note: '숙종의 기로소 입사를 기념한 기사계첩 중 연회(기사사연) 장면을 순지 위 석채의 깊은 발색과 생동감 있는 필치로 표현했습니다.'
       },
       {
@@ -800,7 +800,7 @@
         collection: '',
         category: 'court',
         categoryLabel: '기사계첩 · 궁중기록화',
-        image: 'images/sukjong_gisa_eocheop.jpg',
+        image: 'image/sukjong_gisa_eocheop.jpg',
         note: '왕의 어첩을 봉안하며 나아가는 의장 행렬과 이를 지켜보는 백성들의 모습을 조화롭게 담아낸 기사계첩의 대표작입니다.'
       },
       {
@@ -811,7 +811,7 @@
         collection: '',
         category: 'banchado',
         categoryLabel: '의궤 반차도',
-        image: 'images/uiso_yejang_full.jpg',
+        image: 'image/uiso_yejang_full.jpg',
         note: '의소세손의 예장 행렬 전체를 10폭으로 구성하여 고증과 예술성을 함께 살려낸 대작 의궤 반차도입니다.'
       }
     ];
