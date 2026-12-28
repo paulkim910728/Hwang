@@ -1,0 +1,11 @@
+{
+  "name": "hwang-chiseok-archive",
+  "private": true,
+  "description": "본경(本景) 황치석 디지털 도록 — static site for GitHub Pages",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/site.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

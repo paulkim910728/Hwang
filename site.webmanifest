@@ -1,0 +1,13 @@
+{
+  "name": "본경(本景) 황치석 | 조선 궁중기록화 · 의궤 반차도",
+  "short_name": "본경 황치석",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F9F6F0",
+  "theme_color": "#F9F6F0",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
