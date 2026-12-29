@@ -1867,6 +1867,14 @@
       });
     });
 
+    // 4b. Deter casual saving of artwork images (right-click menu, drag-out).
+    // Screenshots can't be blocked; the baked-in seal watermark marks the source.
+    ['contextmenu', 'dragstart'].forEach(type => {
+      document.addEventListener(type, e => {
+        if (e.target instanceof HTMLImageElement) e.preventDefault();
+      });
+    });
+
     // 5. Render Artwork Cards & Filter Logic
     const worksGrid = document.getElementById('works-grid');
     const filterButtons = document.querySelectorAll('.filter-btn');
