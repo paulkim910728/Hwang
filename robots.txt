@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paulkim910728.github.io/Hwang/sitemap.xml
+Sitemap: https://paulkim910728.github.io/bon-k-hwang/sitemap.xml
