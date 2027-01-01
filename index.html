@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>본경 - Bon K. Hwang | 조선 궁중기록화 · 의궤 반차도</title>
-  <meta name="description" content="본경 - Bon K. Hwang(황치석) 작가 공식 디지털 도록. 유네스코 세계기록유산 조선 왕실 의궤 반차도, 기사계첩, 궁중기록화(전통 궁중 민화) 작품 25점과 전시 연혁, 아트 굿즈, 소장·협업 문의를 확인하실 수 있습니다." />
+  <meta name="description" content="본경 - Bon K. Hwang(황치석) 작가 공식 디지털 도록. 유네스코 세계기록유산 조선 왕실 의궤 반차도, 기사계첩, 궁중기록화(전통 궁중 민화) 작품 37점과 전시 연혁, 아트 굿즈, 소장·협업 문의를 확인하실 수 있습니다." />
   <meta name="keywords" content="본경, Bon K. Hwang, 본경 황치석, 황치석 작가, 의궤 반차도, 조선 궁중기록화, 기사계첩, 궁중 민화, 정조 국장도감의궤, 원행을묘정리의궤, 화성능행도, 서소문역사박물관, Banchado, Bon K. Hwang, Joseon Royal Court Painting" />
   <meta name="author" content="본경 - Bon K. Hwang" />
   <meta name="robots" content="index, follow" />
@@ -16,7 +16,7 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:site_name" content="본경 - Bon K. Hwang | BANCHADO ARCHIVE" />
   <meta property="og:title" content="본경 - Bon K. Hwang | 조선 궁중기록화 · 의궤 반차도" />
-  <meta property="og:description" content="유네스코 세계기록유산 조선 왕실 의궤 반차도와 기사계첩·궁중기록화 작품 25점 공식 디지털 도록" />
+  <meta property="og:description" content="유네스코 세계기록유산 조선 왕실 의궤 반차도와 기사계첩·궁중기록화 작품 37점 공식 디지털 도록" />
   <meta property="og:url" content="https://paulkim910728.github.io/bon-k-hwang/" />
   <meta property="og:image" content="https://paulkim910728.github.io/bon-k-hwang/image/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="본경 - Bon K. Hwang | 조선 궁중기록화 · 의궤 반차도" />
-  <meta name="twitter:description" content="유네스코 세계기록유산 의궤 반차도·기사계첩·궁중기록화 25점 공식 디지털 도록" />
+  <meta name="twitter:description" content="유네스코 세계기록유산 의궤 반차도·기사계첩·궁중기록화 37점 공식 디지털 도록" />
   <meta name="twitter:image" content="https://paulkim910728.github.io/bon-k-hwang/image/og-cover.jpg" />
 
   <!-- Seal Stamp Favicon -->
@@ -247,6 +247,10 @@
       white-space: nowrap;
       min-height: 44px;
     }
+    .gallery-filter-tabs .filter-btn.bg-ink,
+    .gallery-filter-tabs .filter-btn.bg-ink:hover {
+      color: #F9F6F0;
+    }
     @media (min-width: 768px) {
       .gallery-filter-tabs .filter-btn {
         min-height: 0;
@@ -264,6 +268,58 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 1.5rem;
+      }
+    }
+
+    /* Hero single panoramic showcase layout */
+    .hero-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: end;
+    }
+    @media (min-width: 1024px) {
+      .hero-intro-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+      .hero-intro-left {
+        grid-column: span 7 / span 7;
+      }
+      .hero-intro-right {
+        grid-column: span 5 / span 5;
+      }
+    }
+    .hero-featured-img-wrap {
+      width: 100%;
+      overflow: hidden;
+      background-color: #EFEAE0;
+      border: 1px solid rgba(214, 206, 191, 0.65);
+      border-radius: 2px;
+    }
+    .hero-featured-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-featured-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.875rem 0.25rem 0.125rem;
+    }
+    .hero-featured-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.375rem 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .hero-featured-caption {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
       }
     }
 
@@ -362,94 +418,75 @@
     </noscript>
 
     <!-- 1. TAB: 홈 (Home) -->
-    <section id="tab-home" class="tab-panel active py-10 sm:py-16 lg:py-20">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
-        <!-- Hero Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-5 space-y-6">
+    <section id="tab-home" class="tab-panel active py-8 sm:py-12 lg:py-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-8 sm:space-y-10">
+        <!-- Compact Hero Header -->
+        <div class="hero-intro-grid">
+          <div class="hero-intro-left space-y-4">
             <div class="inline-flex items-center gap-3 text-xs tracking-[0.22em] text-gold-ink font-medium uppercase">
               <span class="w-8 h-[1px] bg-antique-gold"></span>
               <span data-i18n="hero.eyebrow">Joseon Royal Court Documentary Painting</span>
             </div>
-            <h1 data-i18n="hero.title" class="font-serif text-4xl sm:text-5xl font-medium leading-[1.25] text-ink tracking-tight">
+            <h1 data-i18n="hero.title" class="font-serif text-4xl sm:text-5xl font-medium leading-[1.2] text-ink tracking-tight">
               본경 - Bon K. Hwang
             </h1>
             <p data-i18n="hero.subtitle" class="font-serif text-lg sm:text-xl text-seal font-medium leading-relaxed">
               옛 기록의 원형을 비추어, <br class="hidden sm:inline" />
               조선 왕실의 의궤 반차도를 오늘의 공간에 되살립니다.
             </p>
+          </div>
+
+          <div class="hero-intro-right space-y-5">
             <p data-i18n="hero.desc" class="text-sm sm:text-base text-ink-muted leading-loose font-light">
               유네스코 세계기록유산인 의궤 반차도의 정밀한 재현부터 격조 높은 기사계첩·궁중기록화까지.
               전통 닥지·순지와 석채의 깊이 있는 색채를 한눈에 살펴보실 수 있는 공식 디지털 도록입니다.
             </p>
 
             <!-- Quick-Jump Buttons -->
-            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 pt-2">
+            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3">
               <button type="button" data-tab-target="gallery" data-i18n="hero.ctaGallery" class="tab-trigger px-6 py-3 bg-ink text-hanji text-sm tracking-wider rounded-sm hover:bg-seal transition-colors shadow-sm">
                 작품 갤러리 보기
               </button>
-              <button type="button" data-tab-target="about" data-i18n="hero.ctaAbout" class="tab-trigger px-6 py-3 border border-borderline bg-white/80 text-ink text-sm tracking-wider rounded-sm hover:border-antique-gold transition-colors">
+              <button type="button" data-tab-target="about" data-i18n="hero.ctaAbout" class="tab-trigger px-5 py-3 border border-borderline bg-white/80 text-ink text-sm tracking-wider rounded-sm hover:border-antique-gold transition-colors">
                 의궤 반차도 소개
               </button>
-              <button type="button" data-tab-target="contact" data-i18n="hero.ctaContact" class="tab-trigger px-6 py-3 border border-ink/30 text-ink text-sm tracking-wider rounded-sm hover:border-ink transition-colors">
+              <button type="button" data-tab-target="contact" data-i18n="hero.ctaContact" class="tab-trigger px-5 py-3 border border-ink/30 text-ink text-sm tracking-wider rounded-sm hover:border-ink transition-colors">
                 전시 · 작품 문의
               </button>
             </div>
           </div>
+        </div>
 
-          <!-- Hero Featured Artworks Showcase (Clickable -> opens Artwork Detail Modal) -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <!-- Hero Card 1: 어첩봉안도 -->
-            <button type="button" data-work-id="sukjong-gisa-eocheop" class="hero-work-card group text-left bg-white border border-borderline p-3 rounded-sm shadow-[0_14px_35px_rgba(30,41,59,0.06)] hover:border-antique-gold hover:shadow-[0_18px_40px_rgba(30,41,59,0.11)] transition-all flex flex-col">
-              <div class="relative aspect-[4/3] w-full overflow-hidden bg-hanji-dark border border-borderline/60 rounded-[2px]">
-                <img
-                  src="image/%5BKing_Sukjong%5D_Gisagyecheop_Eocheop_Bongando_70x100cm_Mineral_Pigment_Bongyeong_2019.jpg"
-                  alt="[숙종] 기사계첩 중 어첩봉안도"
-                  width="600" height="417" fetchpriority="high" decoding="async"
-                  class="w-full h-full object-contain p-1.5 group-hover:scale-105 transition-transform duration-500"
-                  onerror="handleImgError(this, '[숙종] 기사계첩 중 어첩봉안도', 'image/[King_Sukjong]_Gisagyecheop_Eocheop_Bongando_70x100cm_Mineral_Pigment_Bongyeong_2019.jpg')"
-                />
+        <!-- Hero Featured Masterpiece Showcase: Joseon Navy Sujodo (10-Panel Panorama) -->
+        <div>
+          <button type="button" data-work-id="joseon-navy-sujodo" class="hero-work-card group block w-full text-left bg-white border border-borderline p-3 sm:p-4 rounded-sm shadow-[0_14px_35px_rgba(30,41,59,0.07)] hover:border-antique-gold hover:shadow-[0_18px_40px_rgba(30,41,59,0.12)] transition-all">
+            <div class="hero-featured-img-wrap">
+              <img
+                src="image/Joseon_Navy_Sujodo_10Panel_116x47cmx10_Bongyeong.jpg"
+                alt="조선수군 수조도 전체 10폭 — 본경 - Bon K. Hwang"
+                width="1600" height="375" fetchpriority="high" decoding="async"
+                class="group-hover:scale-[1.015] transition-transform duration-700"
+                onerror="handleImgError(this, '조선수군 수조도 전체 10폭', 'image/Joseon_Navy_Sujodo_10Panel_116x47cmx10_Bongyeong.jpg')"
+              />
+            </div>
+            <div class="hero-featured-caption">
+              <div class="hero-featured-meta-group">
+                <span data-i18n="hero.featuredBadge" class="inline-block px-2 py-0.5 bg-seal/10 text-seal text-[11px] tracking-[0.14em] font-medium rounded-[2px]">대표작</span>
+                <p data-i18n="hero.featuredTitle" class="font-serif text-base sm:text-lg font-medium text-ink group-hover:text-seal transition-colors">조선수군 수조도 전체 10폭</p>
+                <p data-i18n="hero.featuredMeta" class="text-xs text-ink-muted font-light">116×47cm × 10폭 · 한지·석채</p>
               </div>
-              <div class="pt-3 px-1 flex items-baseline justify-between gap-2 w-full">
-                <p data-i18n="hero.card1Title" class="font-serif text-sm font-medium text-ink group-hover:text-seal transition-colors truncate">[숙종] 어첩봉안도</p>
-                <span class="text-[11px] text-gold-ink font-serif shrink-0">2019</span>
-              </div>
-              <div class="px-1 mt-0.5 flex items-center justify-between w-full">
-                <p data-i18n="hero.card1Meta" class="text-[11px] text-ink-muted font-light">70×100cm · 한지·석채</p>
-                <span data-i18n="common.viewDetail" class="text-[11px] text-ink-muted group-hover:text-seal transition-colors">상세 보기 →</span>
-              </div>
-            </button>
-
-            <!-- Hero Card 2: 왕의 연 부분 -->
-            <button type="button" data-work-id="cheoljong-garye-king" class="hero-work-card group text-left bg-white border border-borderline p-3 rounded-sm shadow-[0_14px_35px_rgba(30,41,59,0.06)] hover:border-antique-gold hover:shadow-[0_18px_40px_rgba(30,41,59,0.11)] transition-all flex flex-col sm:translate-y-6">
-              <div class="relative aspect-[4/3] w-full overflow-hidden bg-hanji-dark border border-borderline/60 rounded-[2px]">
-                <img
-                  src="image/%5BKing_Cheoljong%5D_Garyedogam_Uigwe_Banchado_Kings_Palanquin_110x45cm_Bongyeong_2012.jpg"
-                  alt="[철종] 가례도감의궤 반차도 중 왕의 연 부분"
-                  width="600" height="252" decoding="async"
-                  class="w-full h-full object-contain p-1.5 group-hover:scale-105 transition-transform duration-500"
-                  onerror="handleImgError(this, '[철종] 가례도감의궤 중 왕의 연', 'image/[King_Cheoljong]_Garyedogam_Uigwe_Banchado_Kings_Palanquin_110x45cm_Bongyeong_2012.jpg')"
-                />
-              </div>
-              <div class="pt-3 px-1 flex items-baseline justify-between gap-2 w-full">
-                <p data-i18n="hero.card2Title" class="font-serif text-sm font-medium text-ink group-hover:text-seal transition-colors truncate">[철종] 왕의 연 부분</p>
-                <span class="text-[11px] text-gold-ink font-serif shrink-0">2012</span>
-              </div>
-              <div class="px-1 mt-0.5 flex items-center justify-between w-full">
-                <p data-i18n="hero.card2Meta" class="text-[11px] text-ink-muted font-light">110×45cm · 닥지·석채</p>
-                <span data-i18n="common.viewDetail" class="text-[11px] text-ink-muted group-hover:text-seal transition-colors">상세 보기 →</span>
-              </div>
-            </button>
-          </div>
+              <span data-i18n="hero.featuredCta" class="text-xs text-gold-ink font-medium group-hover:text-seal transition-colors shrink-0 whitespace-nowrap">파노라마 · 고화질 감상 →</span>
+            </div>
+          </button>
         </div>
 
         <!-- 3 Highlight Stats -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
           <div class="bg-white border border-borderline p-6 rounded-sm flex items-center justify-between">
             <div>
               <p class="text-xs tracking-[0.16em] text-gold-ink uppercase font-medium">Archive Works</p>
-              <p data-i18n="stat.worksVal" class="font-serif text-2xl sm:text-3xl font-medium text-ink mt-1">25점</p>
-              <p data-i18n="stat.worksSub" class="text-xs text-ink-muted mt-1 font-light">의궤 반차도 · 기사계첩 · 궁중기록화</p>
+              <p data-i18n="stat.worksVal" class="font-serif text-2xl sm:text-3xl font-medium text-ink mt-1">37점</p>
+              <p data-i18n="stat.worksSub" class="text-xs text-ink-muted mt-1 font-light">의궤 반차도 · 궁중기록화 · 장식화 · 창작</p>
             </div>
             <span class="w-10 h-10 rounded-full bg-hanji-dark flex items-center justify-center text-seal font-serif text-sm">畫</span>
           </div>
@@ -575,21 +612,24 @@
 
           <div id="filter-tabs" role="group" aria-label="작품 분류" class="gallery-filter-tabs bg-hanji-dark/90 p-1.5 rounded-sm border border-borderline">
             <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-3.5 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all bg-ink text-hanji">
-              전체 (25)
+              전체 (37)
             </button>
             <button type="button" data-filter="banchado" aria-pressed="false" class="filter-btn px-3.5 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all text-ink-muted hover:text-ink">
-              의궤 반차도 (12)
+              의궤 반차도 (13)
             </button>
             <button type="button" data-filter="court" aria-pressed="false" class="filter-btn px-3.5 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all text-ink-muted hover:text-ink">
-              기사계첩 · 궁중기록화 (12)
+              기사계첩 · 궁중기록화 (17)
             </button>
             <button type="button" data-filter="decor" aria-pressed="false" class="filter-btn px-3.5 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all text-ink-muted hover:text-ink">
-              궁중장식화 (1)
+              궁중장식화 (5)
+            </button>
+            <button type="button" data-filter="original" aria-pressed="false" class="filter-btn px-3.5 py-2 text-xs sm:text-sm tracking-wider rounded-[2px] transition-all text-ink-muted hover:text-ink">
+              창작 (2)
             </button>
           </div>
         </div>
 
-        <!-- Artwork Grid (25 works injected by JS) -->
+        <!-- Artwork Grid (37 works injected by JS) -->
         <div id="works-grid" aria-live="polite" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </div>
     </section>
@@ -1043,7 +1083,7 @@
   <!-- Minimal Clean Footer -->
   <footer class="border-t border-borderline bg-hanji-dark/60 py-8 mt-auto">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
         <span data-i18n="hero.title" class="font-serif text-base tracking-[0.1em] text-ink">본경 - Bon K. Hwang</span>
         <span class="text-xs text-ink-muted">| BANCHADO</span>
       </div>
@@ -1177,13 +1217,13 @@
         'hero.ctaGallery': '작품 갤러리 보기',
         'hero.ctaAbout': '의궤 반차도 소개',
         'hero.ctaContact': '전시 · 작품 문의',
-        'hero.card1Title': '[숙종] 어첩봉안도',
-        'hero.card1Meta': '70×100cm · 한지·석채',
-        'hero.card2Title': '[철종] 왕의 연 부분',
-        'hero.card2Meta': '110×45cm · 닥지·석채',
+        'hero.featuredBadge': '대표작',
+        'hero.featuredTitle': '조선수군 수조도 전체 10폭',
+        'hero.featuredMeta': '116×47cm × 10폭 · 한지·석채',
+        'hero.featuredCta': '파노라마 · 고화질 감상 →',
         'common.viewDetail': '상세 보기 →',
-        'stat.worksVal': '25점',
-        'stat.worksSub': '의궤 반차도 · 기사계첩 · 궁중기록화',
+        'stat.worksVal': '37점',
+        'stat.worksSub': '의궤 반차도 · 궁중기록화 · 장식화 · 창작',
         'stat.colVal': '3개 기관',
         'stat.colSub': '국사편찬위원회 · 서소문역사 · 허준박물관',
         'stat.exhSub': '서울신라호텔 아트페어 참가',
@@ -1208,6 +1248,7 @@
         'filter.banchado': '의궤 반차도',
         'filter.court': '기사계첩 · 궁중기록화',
         'filter.decor': '궁중장식화',
+        'filter.original': '창작',
         'exh.heading': '전시 연혁',
         'exh.sub': '국내외 미술관 초대전 및 주요 아트페어 활동 기록입니다.',
         'exh.2026Title': '서울신라호텔 아트페어',
@@ -1304,17 +1345,17 @@
         'hero.eyebrow': 'Joseon Royal Court Documentary Painting',
         'hero.title': 'Bon K. Hwang',
         'hero.subtitle': 'Illuminating the authentic lineage of Joseon royal records, <br class="hidden sm:inline" />bringing Uigwe Banchado processions into contemporary spaces.',
-        'hero.desc': 'From meticulous recreations of UNESCO Memory of the World Uigwe Banchado scrolls to refined Gisagyecheop and royal banquet paintings—explore 25 works painted with traditional mineral pigments on Korean hanji paper.',
+        'hero.desc': 'From meticulous recreations of UNESCO Memory of the World Uigwe Banchado scrolls to refined Gisagyecheop and royal court paintings—explore 37 works painted with traditional mineral pigments on Korean hanji paper.',
         'hero.ctaGallery': 'Explore Gallery',
         'hero.ctaAbout': 'About Uigwe Banchado',
         'hero.ctaContact': 'Inquiries & Commissions',
-        'hero.card1Title': '[King Sukjong] Eocheop Bongando',
-        'hero.card1Meta': '70×100cm · Mineral pigment on hanji',
-        'hero.card2Title': '[King Cheoljong] King’s Palanquin',
-        'hero.card2Meta': '110×45cm · Mineral pigment on mulberry paper',
+        'hero.featuredBadge': 'Featured Work',
+        'hero.featuredTitle': 'Joseon Navy Fleet Maneuvers (Sujodo, 10-Panel Screen)',
+        'hero.featuredMeta': '116×47cm × 10 Panels · Mineral pigment on hanji',
+        'hero.featuredCta': 'View Panorama Detail →',
         'common.viewDetail': 'View Detail →',
-        'stat.worksVal': '25 Works',
-        'stat.worksSub': 'Uigwe Banchado · Gisagyecheop · Court Records',
+        'stat.worksVal': '37 Works',
+        'stat.worksSub': 'Uigwe Banchado · Court Art · Decorative · Original',
         'stat.colVal': '3 Institutions',
         'stat.colSub': 'NIKH · Seosomun Shrine Museum · Heojun Museum',
         'stat.exhSub': 'The Shilla Seoul Art Fair',
@@ -1337,8 +1378,9 @@
         'gallery.sub': 'Select any work to open the high-detail zoom & panorama viewer with dimensions, medium, provenance, and curatorial notes.',
         'filter.all': 'All',
         'filter.banchado': 'Uigwe Banchado',
-        'filter.court': 'Gisagyecheop & Court Art',
-        'filter.decor': 'Court Decorative Painting',
+        'filter.court': 'Court Art',
+        'filter.decor': 'Decorative',
+        'filter.original': 'Original',
         'exh.heading': 'Exhibitions',
         'exh.sub': 'Selected museum invitations and international art fairs.',
         'exh.2026Title': 'The Shilla Seoul Art Fair',
@@ -1434,8 +1476,27 @@
     }
     let currentLang = readLang() === 'en' ? 'en' : 'ko';
 
-    // 2. 25 Real Artwork Archive Data (Bilingual KR/EN + Slugs + Panorama flags)
+    // 2. 37 Real Artwork Archive Data (Bilingual KR/EN + Slugs + Panorama flags)
     const artworks = [
+      {
+        id: 'joseon-navy-sujodo',
+        title: '조선수군 수조도(朝鮮水軍 水操圖) 전체 10폭',
+        titleEn: 'Joseon Navy Fleet Maneuvers (Sujodo, 10-Panel Screen)',
+        year: '본경',
+        yearEn: 'Bon K. Hwang',
+        size: '116×47cm × 10폭',
+        sizeEn: '116×47cm × 10 Panels',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'court',
+        panoramic: true,
+        image: 'image/Joseon_Navy_Sujodo_10Panel_116x47cmx10_Bongyeong.jpg',
+        hiRes: 'image/hires/Joseon_Navy_Sujodo_10Panel_116x47cmx10_Bongyeong.jpg',
+        note: '조선 삼도수군통제영의 웅장한 해상 군사훈련(수조) 진법과 판옥선·거북선 함대의 질서를 10폭 대병풍에 장엄하게 펼쳐낸 기록화입니다.',
+        noteEn: 'A monumental 10-panel panoramic screen capturing the grand maritime maneuvers and battle formations of the Joseon Navy fleet in meticulous detail.'
+      },
       {
         id: 'jeongjo-gukjang-full',
         title: '[정조] 국장도감의궤 반차도 전체',
@@ -1467,6 +1528,7 @@
         category: 'banchado',
         panoramic: false,
         image: 'image/[King_Jeongjo]_Gukjangdogam_Uigwe_Banchado_Gyeonyeo_Detail_40x85cm_Bongyeong_2018.jpg',
+        hiRes: 'image/hires/[King_Jeongjo]_Gukjangdogam_Uigwe_Banchado_Gyeonyeo_Detail_40x85cm_Bongyeong_2018.jpg',
         note: '정조 국장도감의궤 반차도 가운데 왕실의 견여(肩輿)와 이를 메고 호위하는 행렬의 세밀한 복식과 구도를 담아낸 부분작입니다.',
         noteEn: 'A detailed study focusing on the royal gyeonyeo palanquin and escorting attendants from King Jeongjo’s state funeral procession.'
       },
@@ -1484,6 +1546,7 @@
         category: 'banchado',
         panoramic: false,
         image: 'image/[King_Cheoljong]_Garyedogam_Uigwe_Banchado_Queens_Palanquin_110x45cm_Bongyeong_2012.jpg',
+        hiRes: 'image/hires/[King_Cheoljong]_Garyedogam_Uigwe_Banchado_Queens_Palanquin_110x45cm_Bongyeong_2012.jpg',
         note: '조선 제25대 철종의 국혼 의례를 담은 가례도감의궤 반차도 중 왕비의 연(輦)을 중심으로 펼쳐진 화려하고 단아한 행렬입니다.',
         noteEn: 'A poised and radiant procession centered on the Queen’s royal palanquin from the State Wedding Protocol of King Cheoljong.'
       },
@@ -1571,6 +1634,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/[King_Sukjong]_Gisagyecheop_Gisasayeondo_51x71cm_Mineral_Pigment_Bongyeong_2019.jpg',
+        hiRes: 'image/hires/[King_Sukjong]_Gisagyecheop_Gisasayeondo_51x71cm_Mineral_Pigment_Bongyeong_2019.jpg',
         note: '숙종의 기로소 입사를 기념한 기사계첩 중 연회(기사사연) 장면을 한지 위 석채의 깊은 발색과 생동감 있는 필치로 표현했습니다.',
         noteEn: 'Depicts the celebratory banquet honoring King Sukjong’s induction into the Office of Elder Statesmen, painted with rich mineral pigments on hanji.'
       },
@@ -1588,6 +1652,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/[King_Sukjong]_Gisagyecheop_Eocheop_Bongando_70x100cm_Mineral_Pigment_Bongyeong_2019.jpg',
+        hiRes: 'image/hires/[King_Sukjong]_Gisagyecheop_Eocheop_Bongando_70x100cm_Mineral_Pigment_Bongyeong_2019.jpg',
         note: '왕의 어첩을 봉안하며 나아가는 의장 행렬과 이를 지켜보는 백성들의 모습을 조화롭게 담아낸 기사계첩의 대표작입니다.',
         noteEn: 'A centerpiece scene from King Sukjong’s Gisagyecheop harmoniously portraying the ceremonial procession enshrining the royal register amid watching citizens.'
       },
@@ -1605,6 +1670,7 @@
         category: 'banchado',
         panoramic: true,
         image: 'image/[Crown_Prince_Uiso]_Yejangdogam_Uigwe_Banchado_Full_90x47cmx10_Bongyeong_2017.jpg',
+        hiRes: 'image/hires/[Crown_Prince_Uiso]_Yejangdogam_Uigwe_Banchado_Full_90x47cmx10_Bongyeong_2017.jpg',
         note: '의소세손의 예장 행렬 전체를 10폭으로 구성하여 고증과 예술성을 함께 살려낸 대작 의궤 반차도입니다.',
         noteEn: 'An expansive 10-panel Uigwe Banchado balancing historical fidelity and artistic grace to depict the royal funeral procession of Grandson Uiso.'
       },
@@ -1658,6 +1724,7 @@
         category: 'banchado',
         panoramic: false,
         image: 'image/21_Wonhaeng_Eulmyo_Jeongni_Uigwe_Banchado_Lady_Hyegyeong_Palanquin_Jagung_Gagyo_34x47cm_Bongyeong_2018.jpg',
+        hiRes: 'image/hires/21_Wonhaeng_Eulmyo_Jeongni_Uigwe_Banchado_Lady_Hyegyeong_Palanquin_Jagung_Gagyo_34x47cm_Bongyeong_2018.jpg',
         note: '화성 행차 당시 혜경궁 홍씨가 탑승한 자궁가교(慈宮駕轎)와 수행 나인·호위 행렬을 섬세하게 묘사한 부분작입니다.',
         noteEn: 'A delicate study of Lady Hyegyeong’s ceremonial palanquin escorted by mounted court ladies and royal attendants.'
       },
@@ -1675,6 +1742,7 @@
         category: 'banchado',
         panoramic: false,
         image: 'image/Wonhaeng_Eulmyo_Jeongni_Uigwe_Banchado_Monarchs_Palanquin_34x47cm_Bongyeong_2018.jpg',
+        hiRes: 'image/hires/Wonhaeng_Eulmyo_Jeongni_Uigwe_Banchado_Monarchs_Palanquin_34x47cm_Bongyeong_2018.jpg',
         note: '원행을묘정리의궤 반차도 가운데 정조의 누이인 군주(郡主)들이 탄 가마와 이를 호위하는 기마 행렬을 섬세하게 그린 부분작입니다.',
         noteEn: 'A detailed study of the palanquin carrying the gunju princesses, King Jeongjo’s sisters, with their mounted escort on the 1795 journey to Hwaseong.'
       },
@@ -1693,6 +1761,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Bongsu-dang_Royal_Banquet_60x90cm_Revised_Bongyeong_2021.jpg',
+        hiRes: 'image/hires/Bongsu-dang_Royal_Banquet_60x90cm_Revised_Bongyeong_2021.jpg',
         note: '화성 행궁 봉수당에서 열린 혜경궁 홍씨 회갑 진찬례의 화려한 궁중 무용과 연회 장면을 정밀하게 재현한 작품입니다.',
         noteEn: 'Recounts the splendid 60th birthday banquet held for Lady Hyegyeong at Bongsudang Hall, featuring court dancers and musicians.'
       },
@@ -1710,6 +1779,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Wonhaeng_Eulmyo_Jeongni_Uigwe_Naknamheon_Banquet_65x43cm_Bongyeong_2018.jpg',
+        hiRes: 'image/hires/Wonhaeng_Eulmyo_Jeongni_Uigwe_Naknamheon_Banquet_65x43cm_Bongyeong_2018.jpg',
         note: '정조 대왕이 화성 낙남헌에 지역의 노인들을 초청하여 경로 잔치를 베푼 양로연의 따뜻한 장면을 담은 궁중기록화입니다.',
         noteEn: 'Captures King Jeongjo hosting a royal banquet for local elders at Naknamheon Hall, reflecting Confucian filial piety and benevolent governance.'
       },
@@ -1727,6 +1797,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Wonhaeng_Eulmyo_Jeongni_Uigwe_Sinpungnu_Rice_Distribution_57x43cm_Bongyeong_2019.jpg',
+        hiRes: 'image/hires/Wonhaeng_Eulmyo_Jeongni_Uigwe_Sinpungnu_Rice_Distribution_57x43cm_Bongyeong_2019.jpg',
         note: '화성 행궁 정문인 신풍루 앞에서 백성들에게 쌀을 나누어 주는 정조의 애민 정신을 섬세한 필치로 담아낸 기록화입니다.',
         noteEn: 'Illustrates King Jeongjo’s distribution of rice to citizens before Sinpungnu Gate, symbolizing royal compassion and welfare.'
       },
@@ -1744,6 +1815,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Wonhaeng_Eulmyo_Jeongni_Uigwe_Yeonhuidang_Banquet_60x37.5cm_Bongyeong_2017.jpg',
+        hiRes: 'image/hires/Wonhaeng_Eulmyo_Jeongni_Uigwe_Yeonhuidang_Banquet_60x37.5cm_Bongyeong_2017.jpg',
         note: '연희당에서 거행된 궁중 진찬 의례의 단정한 자리 배치와 왕실 의장, 복식의 색채를 고증에 충실하게 살려낸 작품입니다.',
         noteEn: 'Faithfully depicts the orderly seating, ceremonial canopies, and refined colors of the royal banquet at Yeonhuidang Hall.'
       },
@@ -1761,6 +1833,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Hwaseong_Neunghaengdo_Seojangdae_Night_Drill_154x72cm_Bongyeong_2016.jpg',
+        hiRes: 'image/hires/Hwaseong_Neunghaengdo_Seojangdae_Night_Drill_154x72cm_Bongyeong_2016.jpg',
         note: '수원 화성 서장대에서 정조 대왕이 직접 지휘한 야간 군사훈련(성조)의 장엄한 불빛과 진영을 수직 부감 구도로 펼쳐낸 대작입니다.',
         noteEn: 'A dramatic bird’s-eye vertical composition portraying the torchlit night military drill commanded by King Jeongjo atop Seojangdae at Hwaseong Fortress.'
       },
@@ -1778,6 +1851,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Hwaseong_Seongyeok_Uigwe_Daehogye_Banquet_64x41cm_Bongyeong_2019.jpg',
+        hiRes: 'image/hires/Hwaseong_Seongyeok_Uigwe_Daehogye_Banquet_64x41cm_Bongyeong_2019.jpg',
         note: '화성 축성에 참여한 장인과 군사들의 노고를 치하하며 큰 잔치를 베푼 대호궤 장면을 생동감 있게 재현한 기록화입니다.',
         noteEn: 'Lively depiction of the grand feast rewarding the artisans and soldiers who constructed Suwon Hwaseong Fortress.'
       },
@@ -1795,6 +1869,7 @@
         category: 'court',
         panoramic: false,
         image: 'image/Hwaseong_Seongyeok_Uigwe_Nakseongyeon_Banquet_64x41cm_Bongyeong_2019.jpg',
+        hiRes: 'image/hires/Hwaseong_Seongyeok_Uigwe_Nakseongyeon_Banquet_64x41cm_Bongyeong_2019.jpg',
         note: '수원 화성 완공을 축하하며 열린 낙성연의 흥겨운 연희와 정재(呈才), 구경하는 백성들의 활기찬 모습을 담은 작품입니다.',
         noteEn: 'Celebratory scene of the Hwaseong completion banquet filled with court dances, festive performances, and joyful townspeople.'
       },
@@ -1811,7 +1886,8 @@
         collectionEn: '',
         category: 'banchado',
         panoramic: false,
-        image: 'image/Banchado.jpg',
+        image: 'image/Jongmyo_Chinje_Banchado_97x82cm_Bongyeong_2018.jpg',
+        hiRes: 'image/hires/Jongmyo_Chinje_Banchado_97x82cm_Bongyeong_2018.jpg',
         note: '국왕이 직접 종묘 오향 대제를 봉행할 때 제관과 악공, 문무백관의 엄숙한 자리 배치를 정교하게 기록한 반차도입니다.',
         noteEn: 'An intricate ceremonial layout recording the solemn placement of officials, musicians, and ritual officers during the royal Jongmyo ancestral rite.'
       },
@@ -1868,6 +1944,207 @@
         hiRes: 'image/hires/Junhwa_Flower_Vase_90x50cm_Bongyeong_2022.jpg',
         note: '청화백자 항아리에 꽂은 꽃나무에 봉황과 공작, 여러 새가 어우러진 준화(樽花)를 한지 위 석채로 그린 궁중장식화입니다.',
         noteEn: 'A court decorative painting of a blue-and-white porcelain jar holding a flowering tree alive with phoenixes, peacocks and songbirds.'
+      },
+      {
+        id: 'cheoljong-garye-cover',
+        title: '[철종철인후] 가례도감의궤 표지',
+        titleEn: '[King Cheoljong & Queen Cheorin] Royal Wedding Uigwe Binding',
+        year: '본경 2012',
+        yearEn: 'Bon K. Hwang, 2012',
+        size: '의궤 장황 표지',
+        sizeEn: 'Traditional Uigwe Binding',
+        medium: '비단 · 금구 장식',
+        mediumEn: 'Silk binding with brass fittings',
+        collection: '',
+        collectionEn: '',
+        category: 'banchado',
+        panoramic: false,
+        image: 'image/[King_Cheoljong]_Garyedogam_Uigwe_Cover_Bongyeong_2012.jpg',
+        hiRes: 'image/hires/[King_Cheoljong]_Garyedogam_Uigwe_Cover_Bongyeong_2012.jpg',
+        note: '철종과 철인왕후의 국혼을 기록한 가례도감의궤 어람용 장황의 품격 있는 비단 표지와 변철·국화동 장식을 담은 작품입니다.',
+        noteEn: 'Traditional royal-edition silk binding with ornate brass flower studs and clasp from the Royal Wedding Protocol of King Cheoljong and Queen Cheorin.'
+      },
+      {
+        id: 'banghwasuryujeong',
+        title: '방화수류정 외도(訪花隨柳亭 外圖)',
+        titleEn: 'Outer View of Banghwasuryujeong Pavilion',
+        year: '본경 2020',
+        yearEn: 'Bon K. Hwang, 2020',
+        size: '46×34cm',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'court',
+        panoramic: false,
+        image: 'image/Banghwasuryujeong_Oedo_46x34cm_Bongyeong_2020.jpg',
+        hiRes: 'image/hires/Banghwasuryujeong_Oedo_46x34cm_Bongyeong_2020.jpg',
+        note: '수원 화성의 백미로 꼽히는 방화수류정의 독창적인 누각 건축미와 주변 용연 풍광을 정갈한 필선과 석채로 담아낸 기록화입니다.',
+        noteEn: 'A refined architectural documentary study of Banghwasuryujeong Pavilion at Hwaseong Fortress, celebrated for its harmonious Joseon roof geometry.'
+      },
+      {
+        id: 'hwahongmundo',
+        title: '화홍문도(華虹門圖)',
+        titleEn: 'Hwahongmun Watergate at Hwaseong Fortress',
+        year: '본경 2020',
+        yearEn: 'Bon K. Hwang, 2020',
+        size: '46×34cm',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'court',
+        panoramic: false,
+        image: 'image/Hwahongmundo_46x34cm_Bongyeong_2020.jpg',
+        hiRes: 'image/hires/Hwahongmundo_46x34cm_Bongyeong_2020.jpg',
+        note: '수원천 위로 일곱 개의 무지개 수문이 펼쳐진 화홍문의 단아한 누각과 석조 아치 구조를 고증에 충실하게 재현한 작품입니다.',
+        noteEn: 'Depicts Hwahongmun, the northern watergate of Hwaseong Fortress with its iconic seven-arch stone bridge and upper wooden pavilion.'
+      },
+      {
+        id: 'mirohanjeongdo',
+        title: '[화성성역의궤] 미로한정도(未老閑亭圖)',
+        titleEn: '[Hwaseong Seongyeok Uigwe] Mirohanjeong Pavilion',
+        year: '본경 2020',
+        yearEn: 'Bon K. Hwang, 2020',
+        size: '42×30cm',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'court',
+        panoramic: false,
+        image: 'image/Hwaseong_Seongyeok_Uigwe_Mirohanjeongdo_42x30cm_Bongyeong_2020.jpg',
+        hiRes: 'image/hires/Hwaseong_Seongyeok_Uigwe_Mirohanjeongdo_42x30cm_Bongyeong_2020.jpg',
+        note: '화성 행궁 후원 언덕에 정조가 노후의 한가로움을 꿈꾸며 세운 미로한정의 정취를 화성성역의궤 도설 바탕으로 섬세하게 그린 작품입니다.',
+        noteEn: 'Based on the Hwaseong Seongyeok Uigwe, depicting Mirohanjeong Pavilion perched in the rear garden of Hwaseong Temporary Palace.'
+      },
+      {
+        id: 'jeongjo-eopil-maehwa',
+        title: '정조어필과 매화',
+        titleEn: 'King Jeongjo’s Royal Calligraphy and Plum Blossoms',
+        year: '본경 2020',
+        yearEn: 'Bon K. Hwang, 2020',
+        size: '46×34cm',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'court',
+        panoramic: false,
+        image: 'image/Jeongjo_Calligraphy_Plum_46x34cm_Bongyeong_2020.jpg',
+        hiRes: 'image/hires/Jeongjo_Calligraphy_Plum_46x34cm_Bongyeong_2020.jpg',
+        note: '정조 대왕의 기품 있는 어필(御筆)과 고결한 매화 가지를 함께 어우러지게 구성한 궁중 문인화풍의 작품입니다.',
+        noteEn: 'Harmonizes the dignified royal calligraphy of King Jeongjo with delicate blossoming plum branches in traditional ink and mineral pigment.'
+      },
+      {
+        id: 'baekdongjado',
+        title: '백동자도(百童子圖) 8폭 병풍',
+        titleEn: 'Hundred Boys at Play (Baekdongjado, 8-Panel Screen)',
+        year: '본경 2013',
+        yearEn: 'Bon K. Hwang, 2013',
+        size: '105×35cm × 8폭',
+        sizeEn: '105×35cm × 8 Panels',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'decor',
+        panoramic: true,
+        image: 'image/Baekdongjado_8Panel_Screen_105x35cmx8_Bongyeong_2013.jpg',
+        hiRes: 'image/hires/Baekdongjado_8Panel_Screen_105x35cmx8_Bongyeong_2013.jpg',
+        note: '자손의 번창과 다복을 기원하며 누각과 정원에서 뛰노는 수많은 동자들의 생동감 넘치는 모습을 8폭 병풍으로 완성한 궁중장식화입니다.',
+        noteEn: 'An auspicious 8-panel court screen celebrating prosperity and abundant descendants through lively scenes of children playing across palace pavilions and gardens.'
+      },
+      {
+        id: 'yojiyeondo',
+        title: '요지연도(瑤池宴圖)',
+        titleEn: 'Banquet of the Queen Mother of the West (Yojiyeondo)',
+        year: '본경 2015',
+        yearEn: 'Bon K. Hwang, 2015',
+        size: '135×328cm',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'decor',
+        panoramic: true,
+        image: 'image/Yojiyeondo_Connected_135x328cm_Bongyeong_2015.jpg',
+        hiRes: 'image/hires/Yojiyeondo_Connected_135x328cm_Bongyeong_2015.jpg',
+        note: '곤륜산 요지에서 서왕모가 주 목왕과 신선들을 초대해 불로장생의 천도복숭아 연회를 베푸는 장면을 328cm 대폭으로 장엄하게 펼쳐낸 작품입니다.',
+        noteEn: 'A grand 328cm court decorative painting portraying the mythical longevity banquet hosted by the Queen Mother of the West at the Turquoise Pond.'
+      },
+      {
+        id: 'chochungdo',
+        title: '사임당 초충도(草蟲圖) 8폭',
+        titleEn: 'Insects and Plants after Shin Saimdang (Chochungdo, 8 Panels)',
+        year: '본경 2017',
+        yearEn: 'Bon K. Hwang, 2017',
+        size: '34×28.3cm × 8폭',
+        sizeEn: '34×28.3cm × 8 Panels',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'decor',
+        panoramic: true,
+        image: 'image/Saimdang_Chochungdo_8Panel_34x28.3cmx8_Bongyeong_2017.jpg',
+        hiRes: 'image/hires/Saimdang_Chochungdo_8Panel_34x28.3cmx8_Bongyeong_2017.jpg',
+        note: '신사임당의 초충도 8폭을 바탕으로 풀꽃과 열매, 나비·잠자리·여치 등 작은 생명들의 섬세한 생태와 담백한 색채를 되살린 연작입니다.',
+        noteEn: 'An 8-panel series inspired by Shin Saimdang’s classic Chochungdo, delicately rendering garden plants, fruits, butterflies, and insects on hanji.'
+      },
+      {
+        id: 'irworobongdo',
+        title: '일월오악도(日月五嶽圖) 삽병',
+        titleEn: 'Sun, Moon, and Five Peaks Standing Screen (Irworobongdo)',
+        year: '본경 2017',
+        yearEn: 'Bon K. Hwang, 2017',
+        size: '59×44.5cm',
+        medium: '한지 · 석채',
+        mediumEn: 'Mineral pigment on hanji',
+        collection: '',
+        collectionEn: '',
+        category: 'decor',
+        panoramic: false,
+        image: 'image/Irworobongdo_Screen_59x44.5cm_Bongyeong_2017.jpg',
+        hiRes: 'image/hires/Irworobongdo_Screen_59x44.5cm_Bongyeong_2017.jpg',
+        note: '조선 국왕의 어좌 뒤편을 장엄하던 일월오악도를 삽병 형식으로 재해석하여 해와 달, 다섯 봉우리, 소나무와 폭포의 위엄을 짙은 석채로 담아냈습니다.',
+        noteEn: 'A standing screen rendition of the iconic royal throne backdrop symbolizing cosmic harmony through the sun, moon, five peaks, pines, and waterfalls.'
+      },
+      {
+        id: 'sejong-600-banquet',
+        title: '세종 600 향연(궁중 정재)',
+        titleEn: 'Sejong 600th Anniversary Banquet — Royal Court Dances',
+        year: '본경 2018',
+        yearEn: 'Bon K. Hwang, 2018',
+        size: '80×85cm',
+        medium: '닥지 · 석채',
+        mediumEn: 'Mineral pigment on mulberry paper',
+        collection: '',
+        collectionEn: '',
+        category: 'original',
+        panoramic: false,
+        image: 'image/Sejong_600_Royal_Banquet_80x85cm_Bongyeong_2018.jpg',
+        hiRes: 'image/hires/Sejong_600_Royal_Banquet_80x85cm_Bongyeong_2018.jpg',
+        note: '세종 즉위 600주년을 기념하여 선유락·학무·처용무·연화대무 등 조선 궁중 정재(呈才)의 우아한 춤사위와 악단의 조화를 한 화폭에 재구성한 창작화입니다.',
+        noteEn: 'An original composition commemorating the 600th anniversary of King Sejong’s accession, uniting classical royal court dances such as Seonyurak, Crane Dance, and Cheoyongmu.'
+      },
+      {
+        id: 'millennium-heritage',
+        title: '천년의 기록유산(규장각 책가도)',
+        titleEn: 'Millennium Documentary Heritage (Gyujanggak Chaekgado)',
+        year: '본경 2019',
+        yearEn: 'Bon K. Hwang, 2019',
+        size: '141×73cm',
+        medium: '닥지 · 석채',
+        mediumEn: 'Mineral pigment on mulberry paper',
+        collection: '',
+        collectionEn: '',
+        category: 'original',
+        panoramic: false,
+        image: 'image/Millennium_Documentary_Heritage_141x73cm_Bongyeong_2019.jpg',
+        hiRes: 'image/hires/Millennium_Documentary_Heritage_141x73cm_Bongyeong_2019.jpg',
+        note: '규장각 현판 아래 조선왕조실록, 의궤, 훈민정음, 동의보감, 대동여지도 등 한국을 대표하는 천년의 기록유산과 어보를 책가도 구도로 풀어낸 창작 대작입니다.',
+        noteEn: 'An original Chaekgado still life beneath the Gyujanggak Royal Library plaque celebrating Korea’s documentary heritage—including Uigwe, the Annals of the Joseon Dynasty, and Hunminjeongeum.'
       }
     ];
 
@@ -1891,6 +2168,7 @@
     function getCategoryLabel(category) {
       if (category === 'banchado') return t('filter.banchado');
       if (category === 'decor') return t('filter.decor');
+      if (category === 'original') return t('filter.original');
       return t('filter.court');
     }
 
@@ -1999,7 +2277,8 @@
         all: artworks.length,
         banchado: artworks.filter(a => a.category === 'banchado').length,
         court: artworks.filter(a => a.category === 'court').length,
-        decor: artworks.filter(a => a.category === 'decor').length
+        decor: artworks.filter(a => a.category === 'decor').length,
+        original: artworks.filter(a => a.category === 'original').length
       };
       filterButtons.forEach(btn => {
         const f = btn.dataset.filter;
